@@ -1,29 +1,31 @@
 # storefront-backend
 
-Storefront Backend API using Node.js, Express, TypeScript, PostgreSQL, JWT authentication, bcrypt password hashing, and db-migrate.
+This is my Storefront Backend project.
+Tech stack: Node.js, Express, TypeScript, PostgreSQL, JWT, bcrypt, db-migrate.
 
-## Project Ports
+## Ports
 
-- Backend API: 3000 (configurable with PORT)
-- PostgreSQL: 5432 (configurable with POSTGRES_PORT)
+- Backend: 3000
+- PostgreSQL: 5432
 
-## Prerequisites
+## Before you start
 
-- Node.js 18+
+- Node.js 18 or newer
 - npm
-- PostgreSQL server running locally
+- Local PostgreSQL server
 
-## 1. Install Packages
+## Install
 
 ```bash
 npm install
 ```
 
-## 2. Create Environment Variables
+## Environment variables
 
-Create a `.env` file in the project root using `.env.example`.
+Create a file named `.env` in project root.
+You can copy from `.env.example`.
 
-Example values:
+Use these values (or your own values):
 
 ```env
 ENV=dev
@@ -39,84 +41,78 @@ BCRYPT_PEPPER=supersecretpepper
 TOKEN_SECRET=very_secret_jwt_key
 ```
 
-Note for reviewer: `.env` is gitignored by design. The required variable names and an example configuration are documented above.
+`.env` is in `.gitignore`, so it will not be pushed.
 
-## 3. Setup and Connect Database
+## Database setup
 
-Create PostgreSQL databases:
+Create the two databases:
 
 ```sql
 CREATE DATABASE storefront_dev;
 CREATE DATABASE storefront_test;
 ```
 
-Ensure the user in `POSTGRES_USER` has permissions for both databases.
+Make sure the PostgreSQL user has access to both.
 
-`database.json` is configured to read connection settings from environment variables for `dev` and `test` environments.
+## Run migrations
 
-## 4. Run Migrations
-
-Development DB:
+For dev database:
 
 ```bash
 npm run migrate-up
 ```
 
-Test DB:
+For test database:
 
 ```bash
 npm run migrate-up:test
 ```
 
-If you need to rollback:
+Rollback one migration if needed:
 
 ```bash
 npm run migrate-down
 ```
 
-## 5. Start API
+## Run the API
 
-Development mode:
+Development:
 
 ```bash
 npm run dev
 ```
 
-Production mode:
+Production build:
 
 ```bash
 npm run build
 npm start
 ```
 
-Base URL:
+Base URL: `http://localhost:3000`
 
-```text
-http://localhost:3000
-```
+## Run tests
 
-## 6. Run Tests
-
-Before tests, ensure test database migrations have been applied.
+After test migrations are applied:
 
 ```bash
 npm test
 ```
 
-## Available Scripts
+## Scripts
 
-- `npm run dev` - start development server with ts-node and nodemon
-- `npm run build` - compile TypeScript
-- `npm start` - run compiled server from dist
-- `npm test` - run model and endpoint tests in test environment
-- `npm run migrate-up` - run db-migrate up (dev database)
-- `npm run migrate-up:test` - run db-migrate up (test database)
-- `npm run migrate-down` - run db-migrate down
+- `npm run dev`
+- `npm run build`
+- `npm start`
+- `npm test`
+- `npm run migrate-up`
+- `npm run migrate-up:test`
+- `npm run migrate-down`
 
-## Main API Route Groups
+## Route groups
 
 - `/users`
 - `/products`
 - `/orders`
 
-Detailed route/verb mapping and schema are documented in `REQUIREMENTS.md`.
+Full route list and DB schema are in `REQUIREMENTS.md`.
