@@ -65,9 +65,7 @@ npm run migrate-up
 Test DB:
 
 ```bash
-set NODE_ENV=test
-npm run migrate-up
-set NODE_ENV=
+npm run migrate-up:test
 ```
 
 If you need to rollback:
@@ -111,7 +109,8 @@ npm test
 - `npm run build` - compile TypeScript
 - `npm start` - run compiled server from dist
 - `npm test` - run model and endpoint tests in test environment
-- `npm run migrate-up` - run db-migrate up
+- `npm run migrate-up` - run db-migrate up (dev database)
+- `npm run migrate-up:test` - run db-migrate up (test database)
 - `npm run migrate-down` - run db-migrate down
 
 ## Main API Route Groups

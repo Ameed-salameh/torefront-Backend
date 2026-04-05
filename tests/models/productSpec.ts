@@ -41,7 +41,7 @@ describe('Product Model', (): void => {
     });
 
     const updated = await store.update(created.id as number, { price: 45 });
-    expect(updated?.price).toBe(45);
+    expect(Number(updated?.price)).toBe(45);
 
     const removed = await store.delete(created.id as number);
     expect(removed?.id).toBe(created.id);
